@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Budget Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <p class="app__eyebrow">Mobile Daily Expense App</p>
+        <h1>Daily Budget Tracker</h1>
+        <p class="app__subtitle">
+          Track expenses and automatically adjust tomorrow’s budget based on today’s balance.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Daily Budget</h2>
+        <label class="field">
+          <span>Base daily budget</span>
+          <div class="field__input">
+            <span class="field__prefix">₹</span>
+            <input id="budget" type="number" min="0" step="1" value="200" />
+          </div>
+        </label>
+        <p class="hint">
+          Tomorrow’s budget is calculated as: <strong>base budget + today’s balance</strong>.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Add Expense</h2>
+        <div class="expense-form">
+          <label class="field">
+            <span>Expense name</span>
+            <input id="expense-name" type="text" placeholder="Lunch, Coffee, Taxi" />
+          </label>
+          <label class="field">
+            <span>Amount spent</span>
+            <div class="field__input">
+              <span class="field__prefix">₹</span>
+              <input id="expense-amount" type="number" min="0" step="1" placeholder="0" />
+            </div>
+          </label>
+          <button id="add-expense" class="button">Add expense</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="summary">
+          <div>
+            <h3>Total spent today</h3>
+            <p id="total-spent" class="summary__value">₹0</p>
+          </div>
+          <div>
+            <h3>Today’s balance</h3>
+            <p id="today-balance" class="summary__value">₹200</p>
+            <p id="balance-label" class="summary__label">Within budget</p>
+          </div>
+          <div>
+            <h3>Tomorrow’s budget</h3>
+            <p id="tomorrow-budget" class="summary__value">₹200</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h2>Today’s expenses</h2>
+          <button id="clear-expenses" class="button button--ghost">Clear all</button>
+        </div>
+        <ul id="expense-list" class="expense-list">
+          <li class="expense-list__empty">No expenses yet. Add your first one above.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
